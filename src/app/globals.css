@@ -1,26 +1,423 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  color-scheme: light;
+  --kertas: #f5f7fb;
+  --lembar: #ffffff;
+  --tinta: #17213a;
+  --kobalt: #2f4be0;
+  --stabilo: #ffe45c;
+  --siap: #12805c;
+  --coba: #9a5b00;
+  --skill: #6b4fb8;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+    --kertas: #10162a;
+    --lembar: #182039;
+    --tinta: #e8ecf8;
+    --kobalt: #8c9bff;
+    --stabilo: #ffe45c;
+    --siap: #5fd3a8;
+    --coba: #f0b45a;
+    --skill: #bba6ff;
   }
 }
 
+@theme inline {
+  --color-kertas: var(--kertas);
+  --color-lembar: var(--lembar);
+  --color-tinta: var(--tinta);
+  --color-kobalt: var(--kobalt);
+  --color-stabilo: var(--stabilo);
+  --color-siap: var(--siap);
+  --color-coba: var(--coba);
+  --color-skill: var(--skill);
+
+  --font-judul: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-isi: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--kertas);
+  color: var(--tinta);
+  font-family: var(--font-isi);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.latar-kertas-grid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--tinta) 11%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+button:not(:disabled),
+a[href] {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    opacity 200ms ease;
+}
+
+button:not(:disabled):active,
+a[href]:active {
+  transform: scale(0.96) translateY(1px);
+}
+
+.tombol-kilau {
+  position: relative;
+  overflow: hidden;
+}
+
+.tombol-kilau::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.tombol-kilau:hover::after {
+  transform: translateX(120%);
+}
+
+@keyframes stabilo-sapu {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@keyframes karakter-jalan {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes denyut-cincin {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.28;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes melayang-lambat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes laser-pindai {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(16px);
+    opacity: 0.45;
+  }
+}
+
+@keyframes pita-transisi {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(10%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.sorotan-stabilo {
+  color: #17213a;
+  background-color: transparent;
+  background-image: linear-gradient(to right, var(--stabilo), var(--stabilo));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border-radius: 4px;
+  padding: 0.08em 0.25em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: stabilo-sapu 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animasi-karakter {
+  animation: karakter-jalan 1.35s ease-in-out infinite;
+}
+
+.animasi-denyut {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: denyut-cincin 2.4s ease-in-out infinite;
+}
+
+.animasi-melayang {
+  animation: melayang-lambat 4.2s ease-in-out infinite;
+}
+
+.animasi-laser {
+  animation: laser-pindai 2s ease-in-out infinite;
+}
+
+.animasi-pita-transisi {
+  animation: pita-transisi 750ms cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.gulir-rapi::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.gulir-rapi::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gulir-rapi::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--tinta) 22%, transparent);
+  border-radius: 9999px;
+}
+
+.gulir-rapi::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--kobalt) 55%, transparent);
+}
+
+.reveal-awal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-tampil {
+  opacity: 1;
+  transform: translateY(0px);
+}
+
+@keyframes masuk-halus {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+.animasi-masuk-halus {
+  animation: masuk-halus 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes splash-ikon-skala {
+  0% {
+    opacity: 0;
+    transform: scale(0.76) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes splash-garis-putar {
+  0% {
+    stroke-dasharray: 180;
+    stroke-dashoffset: 180;
+  }
+  100% {
+    stroke-dasharray: 180;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes splash-panah-naik {
+  0% {
+    stroke-dasharray: 70;
+    stroke-dashoffset: 70;
+  }
+  100% {
+    stroke-dasharray: 70;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes splash-titik-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splash-teks-geser {
+  0% {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes splash-stabilo-bentang {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+@keyframes splash-subteks-muncul {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splash-progres-isi {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+.splash-ikon-masuk {
+  animation: splash-ikon-skala 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-bingkai-svg {
+  animation: splash-garis-putar 720ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.splash-panah-svg {
+  animation: splash-panah-naik 560ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
+.splash-palang-svg {
+  animation: splash-panah-naik 420ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both;
+}
+
+.splash-titik-svg {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: splash-titik-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 580ms both;
+}
+
+.splash-teks-masuk {
+  animation: splash-teks-geser 620ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both;
+}
+
+.splash-garis-stabilo {
+  animation: splash-stabilo-bentang 560ms cubic-bezier(0.22, 1, 0.36, 1) 720ms both;
+}
+
+.splash-subteks-masuk {
+  animation: splash-subteks-muncul 480ms cubic-bezier(0.22, 1, 0.36, 1) 820ms both;
+}
+
+.splash-progres-bar {
+  animation: splash-progres-isi 1650ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    transition: none;
+  }
+
+  button:not(:disabled):active,
+  a[href]:active {
+    transform: none;
+  }
+
+  .tombol-kilau::after {
+    display: none;
+  }
+
+  .sorotan-stabilo,
+  .animasi-karakter,
+  .animasi-denyut,
+  .animasi-melayang,
+  .animasi-laser,
+  .animasi-pita-transisi,
+  .animasi-masuk-halus,
+  .splash-ikon-masuk,
+  .splash-bingkai-svg,
+  .splash-panah-svg,
+  .splash-palang-svg,
+  .splash-titik-svg,
+  .splash-teks-masuk,
+  .splash-garis-stabilo,
+  .splash-subteks-masuk,
+  .splash-progres-bar {
+    animation: none;
+    background-size: 100% 100%;
+  }
+
+  .reveal-awal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
